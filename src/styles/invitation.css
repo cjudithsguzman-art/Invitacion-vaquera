@@ -1,0 +1,89 @@
+:root{color-scheme:light;--paper:#fff;--ink:#3a1f12;--brown:#7a3f22;--wood:#8a4b2a;--sun:#ffd36b;--pink:#ff5c8d;--wa:#1d4f9f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#ffe000;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.bg{position:fixed;inset:0;z-index:0;background:#fff center/cover no-repeat}
+main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:80px 16px 110px}
+.wrap{width:min(460px,100%);position:relative;perspective:1200px}
+/* Puertas de cantina */
+.doors{position:relative;width:100%;aspect-ratio:4/5;display:grid;grid-template-columns:1fr 1fr;z-index:3;border:0;background:none;padding:0;cursor:pointer;font:inherit}
+.doors:focus-visible{outline:4px solid var(--brown);outline-offset:6px}
+.door{background:repeating-linear-gradient(90deg,var(--wood) 0 22px,#7a3f22 22px 24px);border:6px solid #5b2d16;transition:transform 1s cubic-bezier(.3,1.6,.5,1);display:grid;place-items:center;color:#fbe7cc;font:clamp(22px,6vw,30px)/1.1 Rye,serif;text-align:center;padding:10px}
+.door.l{transform-origin:left;border-radius:60px 8px 8px 8px}
+.door.r{transform-origin:right;border-radius:8px 60px 8px 8px}
+.tap{position:absolute;bottom:22px;inset-inline:0;text-align:center;color:#fbe7cc;font-weight:900;pointer-events:none;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.open .door.l{transform:rotateY(-105deg)}
+.open .door.r{transform:rotateY(105deg)}
+.open .doors{pointer-events:none;position:absolute;top:0;left:0;animation:gone .4s 1s forwards}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+.open .tap{display:none}
+.pre{display:flex;align-items:center;gap:8px;margin:0 auto 14px;min-height:48px;padding:8px 18px;border-radius:999px;border:3px solid #5b2d16;background:#fff;color:#5b2d16;font:900 16px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 10px #0003;animation:pulse 1.4s infinite}
+.pre svg{width:22px;height:22px}
+.pre.done{animation:none}
+.open .pre{display:none}
+/* Tarjeta */
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:28px;padding:26px 18px 22px;box-shadow:0 18px 40px #0003;display:none}
+.open .card{display:block;animation:drop .8s .35s both}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) rotate(-2deg)}}
+h1{margin:-14px -14px 0;line-height:0}
+.titulo{width:100%;height:auto}
+.left{grid-area:info}
+.wanted{width:100%;margin:28px 0 14px;line-height:0}
+.wanted img{width:100%;height:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"info jessie";column-gap:4px;align-items:center}
+.jess{grid-area:jessie;position:relative;align-self:stretch;min-height:440px;margin-right:-16px}
+.hero{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;filter:drop-shadow(0 8px 10px #0003)}
+.open .hero{animation:pop 1s 1.1s both}
+@keyframes pop{from{opacity:0;transform:translateX(30px) rotate(6deg)}}
+.info{display:grid;gap:8px}
+.sep,.mini{display:flex;align-items:center;gap:5px}
+.sep span{flex:1;border-top:2px dashed #8a4b2a}
+.sep svg{width:15px;height:15px;flex:none}.sep svg.h{width:17px;height:17px}
+.c2{background:#fdf1d8;border:2px dashed #e8c482;border-radius:18px;padding:10px 10px 12px;box-shadow:inset 0 0 0 3px #fff8e8}
+.c2 h3{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font:clamp(21px,5.6vw,27px)/1.05 "Alfa Slab One",Rye,serif;color:#6b3a1e;text-shadow:1px 1px 0 #fff}
+.c2 h3::after{content:"";width:12px;height:16px;flex:none;align-self:flex-start;background:linear-gradient(60deg,transparent 42%,#ffc93c 42% 58%,transparent 58%) 0 0/6px 8px no-repeat,linear-gradient(90deg,transparent 40%,#ffc93c 40% 60%,transparent 60%) 6px 4px/6px 4px no-repeat}
+.c2 .hat{width:clamp(30px,8vw,40px);height:auto;flex:none}
+.mini{margin:7px 6px 9px}.mini span{flex:1;border-top:1.5px solid #8a4b2a}.mini svg{width:12px;height:12px;flex:none}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center}
+.row>svg{width:30px;height:30px}
+.row p{margin:0;padding-left:8px;border-left:1.5px solid #8a4b2a;font-size:15px;line-height:1.35;color:#3a1f12}
+.row b{font-weight:900}
+.foot{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:2px}
+.foot svg.h{width:14px;height:14px}.foot .shoe{width:34px;height:34px}
+a{color:var(--brown);font-weight:900}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.star{display:grid;justify-items:center;gap:2px;flex:none}
+.clock{text-align:center}
+.badge{position:relative;width:100px;flex:none}
+.badge svg{width:100%;display:block}
+.badge div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#3a1f12;padding-top:4px}
+.badge b{font:24px/1 Rye,serif}
+.badge span{font-size:12px;font-weight:900}
+.clock{font-weight:700;font-size:13px;line-height:1.3;margin:0;white-space:nowrap}
+.rsvp{display:grid;gap:10px;border-top:2px dashed #c9a37f;padding-top:16px;margin-top:18px}
+.rsvp h2{font:26px/1.1 "Alfa Slab One",Rye,serif;text-transform:uppercase;color:#5b2d16;margin:0;text-align:start;text-shadow:2px 2px 0 #f6d9a8}
+label{font-weight:900;font-size:15px}
+input{font:16px Nunito,sans-serif;padding:11px 12px;border-radius:8px;border:2px solid var(--wood);background:#fff;color:var(--ink);min-height:44px;width:100%}
+.stepper{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center}
+.stepper button{min-height:44px;border-radius:8px;border:2px solid var(--wood);background:#fff;color:var(--ink);font:900 22px Nunito,sans-serif;cursor:pointer}
+.stepper output{text-align:center;font:24px Rye,serif}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.btn{display:grid;place-items:center;min-height:52px;border-radius:10px;font:900 16px/1.2 Nunito,sans-serif;color:#fff;background:var(--wa);text-decoration:none;text-align:center;padding:8px}
+.btn.no{background:var(--wood)}
+.btn:hover{filter:brightness(1.1)}
+button:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.warn{color:var(--brown);font-weight:900;font-size:14px;min-height:1.4em;margin:0;text-align:center}
+.help{font-size:13px;opacity:.8;margin:0;text-align:center}
+@media(max-width:420px){.row{grid-template-columns:24px minmax(0,1fr);gap:6px}.row>svg{width:24px;height:24px}.row p{font-size:13.5px;padding-left:6px}.c2{padding:9px 8px 10px}.jess{min-height:400px}.badge{width:88px}.rsvp h2{font-size:22px}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+.snd{position:fixed;top:12px;right:12px;z-index:10;width:48px;height:48px;border-radius:50%;border:3px solid #5b2d16;background:#fff;color:#5b2d16;display:none;place-items:center;cursor:pointer;box-shadow:0 4px 10px #0003}
+.snd svg{width:24px;height:24px}
+.snd.on{display:grid}
+.snd .off{display:none}.snd[aria-pressed=false] .on{display:none}.snd[aria-pressed=false] .off{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Tabletas y computadoras: la tarjeta crece un poco sin cambiar el diseño */
+@media(min-width:768px){.wrap{width:min(520px,100%)}main{padding-top:96px}}
+/* Página de invitación no encontrada */
+.nf{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+.nf div{background:#fff;border:3px solid #3a1f12;border-radius:24px;padding:28px 22px;max-width:420px}
+.nf h1{font:28px/1.1 "Alfa Slab One",Rye,serif;color:#5b2d16;margin:0 0 10px}
